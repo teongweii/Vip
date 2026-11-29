@@ -1,686 +1,434 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PhotoBooth Studio — teongweii</title>
-  <style>
-    :root {
-      --bg: #0e1015;
-      --surface: #171a22;
-      --surface-2: #222733;
-      --text: #f5f7fb;
-      --muted: #98a2b3;
-      --accent: #ffd166;
-      --border: rgba(255, 255, 255, 0.08);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locket Frames Archive</title>
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px 14px 72px;
-    }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0e1118;
+  color: #f3f4f6;
+}
 
-    .app {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+header {
+  padding: 25px 20px;
+  background: linear-gradient(135deg, #252a38, #111827);
+  border-bottom: 1px solid #303746;
+}
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+h1 {
+  margin: 0 0 8px;
+}
 
-    h1 {
-      margin: 0;
-      font-size: 21px;
-      font-weight: 700;
-    }
+header p {
+  color: #aab3c2;
+  margin: 0;
+}
 
-    .badge {
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 999px;
-    }
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
 
-    .studio {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
-    }
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
 
-    @media (min-width: 820px) {
-      .studio {
-        grid-template-columns: 380px 1fr;
-        padding: 18px;
-        gap: 20px;
-      }
-    }
+input, select {
+  padding: 12px;
+  background: #1b2230;
+  color: white;
+  border: 1px solid #384153;
+  border-radius: 10px;
+  font-size: 15px;
+}
 
-    .stage-box {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+#search {
+  flex: 1;
+  min-width: 200px;
+}
 
-    .canvas-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #1d222d;
-      touch-action: none;
-    }
+select {
+  min-width: 190px;
+}
 
-    canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+.count {
+  color: #aab3c2;
+}
 
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
 
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+.card {
+  background: #171d28;
+  border: 1px solid #2b3444;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+}
 
-    .selected-frame {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 14px;
-    }
+.card:hover {
+  border-color: #818cf8;
+  transform: translateY(-2px);
+}
 
-    .selected-name {
-      font-size: 14px;
-      font-weight: 600;
-    }
+.preview {
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #242b38;
+}
 
-    .selected-id {
-      font-size: 11px;
-      color: var(--muted);
-      word-break: break-all;
-    }
+.preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
 
-    .btn-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
+.card h3 {
+  font-size: 14px;
+  padding: 10px 12px 5px;
+  margin: 0;
+}
 
-    .btn {
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
+.card small {
+  display: block;
+  color: #aab3c2;
+  padding: 0 12px 12px;
+}
 
-    .btn.primary {
-      background: var(--accent);
-      color: #14171d;
-      border-color: var(--accent);
-    }
+.empty {
+  padding: 40px;
+  text-align: center;
+  color: #aab3c2;
+}
 
-    .btn:active { transform: scale(0.98); }
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  z-index: 10;
+}
 
-    .slider-group {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+.modal.open {
+  display: flex;
+}
 
-    .slider-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-    }
+.panel {
+  background: #171d28;
+  border: 1px solid #384153;
+  border-radius: 18px;
+  max-width: 850px;
+  width: 100%;
+  max-height: 95vh;
+  overflow: auto;
+  padding: 18px;
+}
 
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-    }
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
 
-    .search-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 15px;
-      outline: none;
-    }
+.panel-top h2 {
+  font-size: 18px;
+}
 
-    .search-input:focus {
-      border-color: var(--accent);
-    }
+.bigimg {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #222a37;
+  border-radius: 12px;
+  margin: 15px 0;
+  padding: 12px;
+  min-height: 250px;
+}
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
+.bigimg img {
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+}
 
-    .tabs::-webkit-scrollbar { display: none; }
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 
-    .tab {
-      flex: 0 0 auto;
-      padding: 8px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+.actions a, .actions button, .close {
+  background: #30394b;
+  color: white;
+  border: 1px solid #465168;
+  padding: 10px 13px;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 14px;
+}
 
-    .tab.active {
-      background: var(--accent);
-      color: #14171d;
-      border-color: var(--accent);
-    }
+@media(max-width:480px) {
+  .container {
+    padding: 14px;
+  }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
 
-    @media (min-width: 640px) {
-      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    }
+  .preview {
+    height: 170px;
+  }
 
-    @media (min-width: 960px) {
-      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card.active {
-      border-color: var(--accent);
-    }
-
-    .thumb {
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      cursor: pointer;
-    }
-
-    .thumb img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    .card-body {
-      padding: 10px 12px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .card-title {
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    .mini-btn {
-      flex: 1;
-      padding: 7px 6px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--accent);
-      color: #14171d;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      display: none;
-      z-index: 99;
-    }
-
-    .toast.show { display: block; }
-  </style>
+  .card h3 {
+    font-size: 13px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <div class="app">
-    <div class="topbar">
-      <h1>PhotoBooth Studio — teongweii</h1>
-      <span class="badge" id="statusBadge">Đang tải frames.json...</span>
-    </div>
 
-    <div class="studio">
-      <div class="stage-box">
-        <div class="canvas-wrap" id="canvasWrap">
-          <canvas id="stage" width="1080" height="1080"></canvas>
-        </div>
-        <div class="hint">
-          Kéo 1 ngón trên khung để dịch ảnh nền; dùng thanh trượt để phóng to/thu nhỏ hoặc xoay ảnh. Khung PNG sẽ nằm đè lên trên.
-        </div>
-      </div>
+<header>
+  <h1>🖼️ Locket Frames Archive</h1>
+  <p>Kho lưu trữ khung PhotoBooth & Frame</p>
+</header>
 
-      <div class="controls">
-        <div class="selected-frame">
-          <div>
-            <div class="selected-name" id="selectedName">Chưa chọn khung</div>
-            <div class="selected-id" id="selectedId">Bấm "Dùng khung" ở danh sách bên dưới</div>
-          </div>
-          <button class="btn" id="copyUrlBtn">Copy URL</button>
-        </div>
+<main class="container">
 
-        <div class="btn-row">
-          <label class="btn primary" for="photoInput">Chọn ảnh từ máy</label>
-          <input id="photoInput" type="file" accept="image/*" hidden />
-          <button class="btn" id="resetPhotoBtn">Reset vị trí ảnh</button>
-        </div>
+  <div class="filters">
+    <input
+      id="search"
+      placeholder="Tìm tên khung..."
+      autocomplete="off"
+    >
 
-        <div class="slider-group">
-          <div class="slider-label">
-            <span>Thu phóng ảnh</span>
-            <span id="scaleVal">100%</span>
-          </div>
-          <input id="scaleRange" type="range" min="40" max="260" value="100" />
-
-          <div class="slider-label">
-            <span>Xoay ảnh</span>
-            <span id="rotateVal">0°</span>
-          </div>
-          <input id="rotateRange" type="range" min="-45" max="45" value="0" />
-        </div>
-
-        <div class="btn-row">
-          <button class="btn" id="clearFrameBtn">Bỏ khung (chỉ nền)</button>
-          <button class="btn primary" id="exportBtn">Tải ảnh PNG</button>
-        </div>
-      </div>
-    </div>
-
-    <input class="search-input" id="searchInput" type="search" placeholder="Tìm khung theo tên, danh mục hoặc ID..." />
-    <div class="tabs" id="tabs"></div>
-    <div class="grid" id="grid"></div>
+    <select id="category">
+      <option value="all">Tất cả danh mục</option>
+    </select>
   </div>
 
-  <div class="toast" id="toast">Đã copy!</div>
+  <p class="count" id="count">Đang tải dữ liệu...</p>
 
-  <script>
-    const canvas = document.getElementById("stage");
-    const ctx = canvas.getContext("2d");
-    const statusBadge = document.getElementById("statusBadge");
-    const tabsEl = document.getElementById("tabs");
-    const gridEl = document.getElementById("grid");
-    const searchEl = document.getElementById("searchInput");
-    const toastEl = document.getElementById("toast");
+  <div class="grid" id="grid"></div>
 
-    const selectedNameEl = document.getElementById("selectedName");
-    const selectedIdEl = document.getElementById("selectedId");
-    const scaleRange = document.getElementById("scaleRange");
-    const rotateRange = document.getElementById("rotateRange");
-    const scaleVal = document.getElementById("scaleVal");
-    const rotateVal = document.getElementById("rotateVal");
+</main>
 
-    let frames = [];
-    let activeCategory = "Tất cả";
-    let currentFrame = null;
-    let frameImg = null;
-    let userImg = null;
+<div class="modal" id="modal">
+  <div class="panel">
 
-    let photoState = {
-      x: canvas.width / 2,
-      y: canvas.height / 2,
-      scale: 1,
-      rotation: 0,
-      dragging: false,
-      lastX: 0,
-      lastY: 0
-    };
+    <div class="panel-top">
+      <h2 id="modalTitle"></h2>
+      <button class="close" id="close">Đóng ✕</button>
+    </div>
 
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1600);
+    <div class="bigimg">
+      <img id="modalImg" alt="Frame preview">
+    </div>
+
+    <div class="actions">
+      <a id="source" target="_blank" rel="noopener">
+        Mở ảnh gốc
+      </a>
+
+      <button id="copy">
+        Copy link ảnh
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const grid = document.getElementById("grid");
+const count = document.getElementById("count");
+
+let frames = {};
+let items = [];
+let currentUrl = "";
+
+async function loadFrames() {
+  try {
+    const response = await fetch("./frames.json");
+
+    if (!response.ok) {
+      throw new Error("Không tải được frames.json");
     }
 
-    async function copyText(text, label) {
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("Đã copy " + label);
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("Đã copy " + label);
-      }
-    }
+    frames = await response.json();
 
-    function loadImageCors(url) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => resolve(img);
-        img.onerror = reject;
-        img.src = url;
-      });
-    }
+    items = Object.entries(frames).map(([id, frame]) => ({
+      id,
+      ...frame
+    }));
 
-    function renderCanvas() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    loadCategories();
+    render();
 
-      ctx.fillStyle = (currentFrame && currentFrame.bg) || "#1d222d";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+  } catch (error) {
+    count.textContent = "Lỗi tải dữ liệu khung!";
+    grid.innerHTML = `
+      <div class="empty">
+        Không tải được frames.json.
+        Hãy kiểm tra GitHub xem đã upload file chưa.
+      </div>
+    `;
 
-      if (userImg) {
-        ctx.save();
-        ctx.translate(photoState.x, photoState.y);
-        ctx.rotate((photoState.rotation * Math.PI) / 180);
-        const baseScale = Math.max(canvas.width / userImg.width, canvas.height / userImg.height);
-        const finalScale = baseScale * photoState.scale;
-        const drawW = userImg.width * finalScale;
-        const drawH = userImg.height * finalScale;
-        ctx.drawImage(userImg, -drawW / 2, -drawH / 2, drawW, drawH);
-        ctx.restore();
-      }
+    console.error(error);
+  }
+}
 
-      if (frameImg) {
-        ctx.drawImage(frameImg, 0, 0, canvas.width, canvas.height);
-      }
-    }
+function loadCategories() {
+  const categories = [
+    ...new Set(items.map(frame => frame.category))
+  ].sort((a, b) => a.localeCompare(b, "vi"));
 
-    async function selectFrame(item) {
-      currentFrame = item;
-      selectedNameEl.textContent = item.name;
-      selectedIdEl.textContent = item.id + " • " + item.category;
-      try {
-        frameImg = await loadImageCors(item.url);
-        renderCanvas();
-        renderGrid();
-        showToast("Đã áp khung: " + item.name);
-      } catch {
-        frameImg = null;
-        renderCanvas();
-        showToast("Không tải được ảnh khung (kiểm tra link/CORS)");
-      }
-    }
+  categories.forEach(cat => {
+    const option = document.createElement("option");
+    option.value = cat;
+    option.textContent = cat;
+    category.appendChild(option);
+  });
+}
 
-    document.getElementById("photoInput").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          userImg = img;
-          photoState.x = canvas.width / 2;
-          photoState.y = canvas.height / 2;
-          renderCanvas();
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
 
-    scaleRange.addEventListener("input", () => {
-      photoState.scale = Number(scaleRange.value) / 100;
-      scaleVal.textContent = scaleRange.value + "%";
-      renderCanvas();
-    });
+function render() {
+  const query = search.value.trim().toLowerCase();
+  const selectedCategory = category.value;
 
-    rotateRange.addEventListener("input", () => {
-      photoState.rotation = Number(rotateRange.value);
-      rotateVal.textContent = rotateRange.value + "°";
-      renderCanvas();
-    });
+  const shown = items.filter(frame => {
+    const matchCategory =
+      selectedCategory === "all" ||
+      frame.category === selectedCategory;
 
-    document.getElementById("resetPhotoBtn").onclick = () => {
-      photoState.x = canvas.width / 2;
-      photoState.y = canvas.height / 2;
-      photoState.scale = 1;
-      photoState.rotation = 0;
-      scaleRange.value = 100;
-      rotateRange.value = 0;
-      scaleVal.textContent = "100%";
-      rotateVal.textContent = "0°";
-      renderCanvas();
-    };
+    const matchSearch =
+      frame.name.toLowerCase().includes(query) ||
+      frame.id.toLowerCase().includes(query);
 
-    document.getElementById("clearFrameBtn").onclick = () => {
-      currentFrame = null;
-      frameImg = null;
-      selectedNameEl.textContent = "Chưa chọn khung";
-      selectedIdEl.textContent = "Bấm \"Dùng khung\" ở danh sách bên dưới";
-      renderCanvas();
-      renderGrid();
-    };
+    return matchCategory && matchSearch;
+  });
 
-    document.getElementById("copyUrlBtn").onclick = () => {
-      if (currentFrame && currentFrame.url) copyText(currentFrame.url, "URL");
-    };
+  count.textContent =
+    `Hiển thị ${shown.length} / ${items.length} khung`;
 
-    document.getElementById("exportBtn").onclick = () => {
-      try {
-        const link = document.createElement("a");
-        link.download = (currentFrame ? currentFrame.id : "locket-photo") + ".png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-        showToast("Đã xuất ảnh PNG!");
-      } catch {
-        showToast("Không xuất được PNG do giới hạn CORS của ảnh khung");
-      }
-    };
+  grid.innerHTML = "";
 
-    function getPointerPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: ((clientX - rect.left) / rect.width) * canvas.width,
-        y: ((clientY - rect.top) / rect.height) * canvas.height
-      };
-    }
+  if (shown.length === 0) {
+    grid.innerHTML = `
+      <div class="empty">
+        Không tìm thấy khung phù hợp.
+      </div>
+    `;
+    return;
+  }
 
-    function onPointerDown(e) {
-      if (!userImg) return;
-      const pos = getPointerPos(e);
-      photoState.dragging = true;
-      photoState.lastX = pos.x;
-      photoState.lastY = pos.y;
-    }
+  shown.forEach(frame => {
+    const card = document.createElement("article");
+    card.className = "card";
 
-    function onPointerMove(e) {
-      if (!photoState.dragging || !userImg) return;
-      e.preventDefault();
-      const pos = getPointerPos(e);
-      photoState.x += pos.x - photoState.lastX;
-      photoState.y += pos.y - photoState.lastY;
-      photoState.lastX = pos.x;
-      photoState.lastY = pos.y;
-      renderCanvas();
-    }
+    card.innerHTML = `
+      <div class="preview">
+        <img
+          loading="lazy"
+          src="${frame.url}"
+          alt="${escapeHtml(frame.name)}"
+        >
+      </div>
 
-    function onPointerUp() {
-      photoState.dragging = false;
-    }
+      <h3>${escapeHtml(frame.name)}</h3>
+      <small>${escapeHtml(frame.category)}</small>
+    `;
 
-    canvas.addEventListener("mousedown", onPointerDown);
-    window.addEventListener("mousemove", onPointerMove);
-    window.addEventListener("mouseup", onPointerUp);
+    card.onclick = () => openFrame(frame);
 
-    canvas.addEventListener("touchstart", onPointerDown, { passive: false });
-    window.addEventListener("touchmove", onPointerMove, { passive: false });
-    window.addEventListener("touchend", onPointerUp);
+    grid.appendChild(card);
+  });
+}
 
-    function renderTabs() {
-      const cats = ["Tất cả", ...new Set(frames.map(f => f.category).filter(Boolean))];
-      tabsEl.innerHTML = "";
-      cats.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = "tab" + (cat === activeCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => {
-          activeCategory = cat;
-          renderTabs();
-          renderGrid();
-        };
-        tabsEl.appendChild(btn);
-      });
-    }
+function openFrame(frame) {
+  document.getElementById("modalTitle").textContent =
+    frame.name;
 
-    function renderGrid() {
-      const q = searchEl.value.trim().toLowerCase();
-      const list = frames.filter(item => {
-        const okCat = activeCategory === "Tất cả" || item.category === activeCategory;
-        const okQ = !q ||
-          item.name.toLowerCase().includes(q) ||
-          item.id.toLowerCase().includes(q) ||
-          (item.category || "").toLowerCase().includes(q);
-        return okCat && okQ;
-      });
+  document.getElementById("modalImg").src =
+    frame.url;
 
-      statusBadge.textContent = `${list.length}/${frames.length} khung • teongweii`;
-      gridEl.innerHTML = "";
+  document.getElementById("source").href =
+    frame.url;
 
-      list.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "card" + (currentFrame && currentFrame.id === item.id ? " active" : "");
+  currentUrl = frame.url;
 
-        const thumb = document.createElement("div");
-        thumb.className = "thumb";
-        thumb.style.background = item.bg || "#222733";
-        thumb.onclick = () => selectFrame(item);
+  document.getElementById("modal").classList.add("open");
+}
 
-        const img = document.createElement("img");
-        img.src = item.url;
-        img.alt = item.name;
-        img.loading = "lazy";
-        thumb.appendChild(img);
+function closeModal() {
+  document.getElementById("modal").classList.remove("open");
+}
 
-        const body = document.createElement("div");
-        body.className = "card-body";
+document.getElementById("close").onclick = closeModal;
 
-        const title = document.createElement("div");
-        title.className = "card-title";
-        title.textContent = item.name;
+document.getElementById("modal").onclick = event => {
+  if (event.target.id === "modal") {
+    closeModal();
+  }
+};
 
-        const actions = document.createElement("div");
-        actions.className = "card-actions";
+document.getElementById("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(currentUrl);
 
-        const btnUse = document.createElement("button");
-        btnUse.className = "mini-btn";
-        btnUse.textContent = "Dùng khung";
-        btnUse.onclick = () => selectFrame(item);
+    document.getElementById("copy").textContent =
+      "Đã copy!";
 
-        const btnCopy = document.createElement("button");
-        btnCopy.className = "mini-btn";
-        btnCopy.textContent = "Copy URL";
-        btnCopy.onclick = () => copyText(item.url, "URL");
+    setTimeout(() => {
+      document.getElementById("copy").textContent =
+        "Copy link ảnh";
+    }, 1500);
 
-        actions.append(btnUse, btnCopy);
-        body.append(title, actions);
-        card.append(thumb, body);
-        gridEl.appendChild(card);
-      });
-    }
+  } catch {
+    prompt("Copy link ảnh:", currentUrl);
+  }
+};
 
-    searchEl.addEventListener("input", renderGrid);
+search.addEventListener("input", render);
+category.addEventListener("change", render);
 
-    fetch("./frames.json")
-      .then(r => {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then(data => {
-        frames = Object.entries(data).map(([id, v]) => ({
-          id,
-          name: v.name || id,
-          category: v.category || "Khác",
-          url: v.url || "",
-          bg: v.bg || "#222733"
-        }));
-        renderTabs();
-        renderGrid();
-        renderCanvas();
-        if (frames.length > 0) selectFrame(frames[0]);
-      })
-      .catch(err => {
-        statusBadge.textContent = "Lỗi tải frames.json";
-        gridEl.innerHTML = `<div class="hint">Không đọc được frames.json: ${err.message}</div>`;
-      });
-  </script>
+loadFrames();
+</script>
+
 </body>
 </html>
-
